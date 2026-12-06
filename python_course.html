@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Programming Course</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 20px 8%;
+            border-bottom: 1px solid #263449;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #a78bfa;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f8fafc;
+        }
+
+        .nav-tag {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #c4b5fd, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            max-width: 700px;
+            margin: auto;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Exercise Cards */
+        .exercise-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .exercise-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .exercise-item:hover {
+            transform: translateY(-6px);
+            border-color: #8b5cf6;
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
+        }
+
+        .exercise-link {
+            text-decoration: none;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 22px;
+            min-height: 100px;
+        }
+
+        .number {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .exercise-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .arrow {
+            color: #a78bfa;
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-item:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #263449;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .footer span {
+            color: #a78bfa;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .content {
+                padding: 45px 18px;
+            }
+
+            .hero {
+                margin-bottom: 40px;
+            }
+
+            .exercise-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tag {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Python<span>.</span></div>
+        <div class="nav-tag">Programming Course</div>
+    </nav>
+
+    <main class="content">
+
+        <section class="hero">
+            <div class="hero-badge">🐍 Python Learning Journey</div>
+
+            <h1>Welcome to Python Course</h1>
+
+            <p class="description">
+                Dear students, welcome to our Python programming course!
+                Here you can find all the exercises related to different
+                topics covered in our sessions. Complete each exercise
+                to improve your programming skills and become a better developer.
+            </p>
+        </section>
+
+        <h2 class="section-title">📚 Course Exercises</h2>
+
+        <ol class="exercise-list">
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfWPyfkXzZtXdR4qZqJvmTyg0Ddl06L7_9tcuwhv1VmlhKqtg/viewform?usp=sf_link">
+                    <div class="number">01</div>
+                    <div class="exercise-info">
+                        <h3>Data Types</h3>
+                        <p>Session 01 · Python Basics</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLScjJ0feqDet3ZNBMpQaZhqpdtoKA-t6t4xkGLXjTQGlj7_Gew/viewform?usp=sf_link">
+                    <div class="number">02</div>
+                    <div class="exercise-info">
+                        <h3>Conditions</h3>
+                        <p>Session 02 · Decision Making</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSeIL2b6236O5MkFnuzfb4MBnKWf0RrPGAh2oDcM-E0lmMUXAg/viewform?usp=sf_link">
+                    <div class="number">03</div>
+                    <div class="exercise-info">
+                        <h3>String Methods</h3>
+                        <p>Session 03 · Working with Strings</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfeeuDQilMqCPnkVjSwfyTqKjHDXTHJtSjAyySV06RrEnTdlA/viewform?usp=sf_link">
+                    <div class="number">04</div>
+                    <div class="exercise-info">
+                        <h3>While Loop</h3>
+                        <p>Session 04 · Loops</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfs3WTdMSnwxqMaLEBfbf-d3Gi5xhnfKfZ4Z-QEWV7tPo-sYg/viewform?usp=sf_link">
+                    <div class="number">05</div>
+                    <div class="exercise-info">
+                        <h3>Dictionary</h3>
+                        <p>Session 05 · Python Collections</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfm55LedKLah84fjscQDNgI4PIOB6qkhVmvUY3nheBQW_rSNQ/viewform?usp=sf_link">
+                    <div class="number">06</div>
+                    <div class="exercise-info">
+                        <h3>Random Module</h3>
+                        <p>Session 06 · Random Numbers</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLScDT_baLO0UIGHHU2IsII9w4KadDEEm2R4fetEJcEFGgev-qg/viewform?usp=sf_link">
+                    <div class="number">07</div>
+                    <div class="exercise-info">
+                        <h3>For Loop</h3>
+                        <p>Session 07 · Iteration</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSenbI3z4Sgz3vhuwpu7im85bMiC0nzRrgq9wtaOfr4UN-LC6g/viewform?usp=sf_link">
+                    <div class="number">08</div>
+                    <div class="exercise-info">
+                        <h3>Working with Files</h3>
+                        <p>Session 08 · File Handling</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSf8HARIrde6C7EYsltJhYlxvGaEcguxR_Jz7A0B4XkH8cNyAg/viewform?usp=sf_link">
+                    <div class="number">09</div>
+                    <div class="exercise-info">
+                        <h3>Functions</h3>
+                        <p>Session 09 · Code Reusability</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSeVF53oybQGpG3QHr55-GRYpse2RaC_hJFFUpdwe4pDzFr-lw/viewform?usp=sf_link">
+                    <div class="number">10</div>
+                    <div class="exercise-info">
+                        <h3>Tkinter - Part 1</h3>
+                        <p>Session 10 · GUI Programming</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a class="exercise-link" target="_blank" rel="noopener noreferrer"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfW9P8-2mUK-LEBFV3m8H15V_iDi1eEKkZ-P_X5ZvUci16JQg/viewform?usp=sf_link">
+                    <div class="number">11</div>
+                    <div class="exercise-info">
+                        <h3>Tkinter - Part 2</h3>
+                        <p>Session 11 · GUI Programming</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+        </ol>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <span>Morteza Abbaszadeh</span> · Python Programming Course</p>
+        <p>Keep Learning, Keep Coding! 🚀</p>
+    </footer>
+
+</body>
+</html>
